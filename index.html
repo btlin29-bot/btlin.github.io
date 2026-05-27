@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÉLAN 聯誼 — 台北單身聯誼 | 都會男女精緻交友平台</title>
+  <meta name="description" content="ÉLAN 聯誼，台北最精緻的單身聯誼平台。專為都會男女打造，實名制精準配對，高質感實體活動。立即加入台北單身聯誼，遇見值得的那個人。" />
+  <meta name="keywords" content="台北單身聯誼,都會男女交友,精緻聯誼,台北交友,單身男女,高端聯誼,實名制交友,台北相親" />
+  <meta property="og:title" content="ÉLAN 聯誼 — 台北單身聯誼 | 都會男女精緻交友平台" />
+  <meta property="og:description" content="專為都會男女打造的精緻聯誼平台，實名制、精準配對、質感實體活動。" />
+  <meta property="og:type" content="website" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://elan-date.tw/" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold:    { DEFAULT: '#C9A052', light: '#E2C07A', dim: '#8B6A2E', muted: '#C9A05230' },
+            rose:    { DEFAULT: '#C4828A', light: '#DDAAB0', dim: '#8B4E55' },
+            dark:    { DEFAULT: '#0D0B08', surface: '#141210', card: '#1A1714', border: '#2C2820' },
+            cream:   { DEFAULT: '#F5EED8', muted: '#B0A48A', faint: '#F5EED810' },
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans:    ['"Noto Sans TC"', 'sans-serif'],
+            serif:   ['"Cinzel"', 'serif'],
+          },
+          animation: {
+            'fade-up':   'fadeUp 0.8s ease forwards',
+            'fade-in':   'fadeIn 1s ease forwards',
+            'shimmer':   'shimmer 3s ease-in-out infinite',
+            'line-grow': 'lineGrow 1.2s ease forwards',
+          },
+          keyframes: {
+            fadeUp:   { '0%': { opacity:'0', transform:'translateY(28px)' }, '100%': { opacity:'1', transform:'translateY(0)' } },
+            fadeIn:   { '0%': { opacity:'0' }, '100%': { opacity:'1' } },
+            shimmer:  { '0%,100%': { opacity:'0.6' }, '50%': { opacity:'1' } },
+            lineGrow: { '0%': { width:'0' }, '100%': { width:'100%' } },
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #0D0B08;
+      color: #F5EED8;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-weight: 300;
+    }
+
+    /* Art Deco geometric decoration */
+    .deco-line::before, .deco-line::after {
+      content: '';
+      display: inline-block;
+      height: 1px;
+      width: 60px;
+      background: linear-gradient(to right, transparent, #C9A052);
+      vertical-align: middle;
+      margin: 0 16px;
+    }
+    .deco-line::after {
+      background: linear-gradient(to left, transparent, #C9A052);
+    }
+
+    /* Gold shimmer text */
+    .text-gold-shimmer {
+      background: linear-gradient(135deg, #B8892A 0%, #E8C870 40%, #C9A052 60%, #F0D88A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Geometric border corner accent */
+    .corner-accent {
+      position: relative;
+    }
+    .corner-accent::before, .corner-accent::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: #C9A052;
+      border-style: solid;
+      opacity: 0.6;
+    }
+    .corner-accent::before {
+      top: -1px; left: -1px;
+      border-width: 1px 0 0 1px;
+    }
+    .corner-accent::after {
+      bottom: -1px; right: -1px;
+      border-width: 0 1px 1px 0;
+    }
+
+    /* Hero bg radial glow */
+    .hero-glow {
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,160,82,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(196,130,138,0.05) 0%, transparent 60%),
+        #0D0B08;
+    }
+
+    /* Nav glassmorphism (dark) */
+    .nav-glass {
+      background: rgba(13,11,8,0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201,160,82,0.15);
+    }
+
+    /* Card hover lift */
+    .card-lift {
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(201,160,82,0.12);
+      border-color: rgba(201,160,82,0.45) !important;
+    }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.45s; }
+
+    /* Thin scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0D0B08; }
+    ::-webkit-scrollbar-thumb { background: #3C3020; border-radius: 2px; }
+
+    /* Divider ornament */
+    .ornament-divider {
+      display: flex; align-items: center; gap: 12px; justify-content: center;
+    }
+    .ornament-divider span { color: #C9A052; font-size: 10px; letter-spacing: 4px; }
+    .ornament-divider::before, .ornament-divider::after {
+      content: ''; flex: 1; max-width: 80px;
+      height: 1px; background: linear-gradient(to right, transparent, rgba(201,160,82,0.5));
+    }
+    .ornament-divider::after {
+      background: linear-gradient(to left, transparent, rgba(201,160,82,0.5));
+    }
+
+    /* Floating number badge */
+    .event-badge {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    /* Button gold */
+    .btn-gold {
+      background: linear-gradient(135deg, #B8892A, #D4A84A, #C9A052);
+      color: #0D0B08;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-gold:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(201,160,82,0.35);
+    }
+
+    /* Outline gold button */
+    .btn-outline-gold {
+      border: 1px solid rgba(201,160,82,0.6);
+      color: #C9A052;
+      letter-spacing: 0.06em;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .btn-outline-gold:hover {
+      background: rgba(201,160,82,0.1);
+    }
+
+    /* Hero headline */
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+    }
+
+    /* Section heading */
+    .section-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+    }
+
+    /* Feature icon ring */
+    .icon-ring {
+      width: 64px; height: 64px;
+      border: 1px solid rgba(201,160,82,0.4);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .icon-ring::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,160,82,0.12);
+    }
+
+    /* Footer link hover */
+    .footer-link {
+      color: #B0A48A;
+      transition: color 0.2s ease;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .footer-link:hover { color: #C9A052; }
+
+    /* Activity tag */
+    .tag {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      padding: 3px 10px;
+      border: 1px solid rgba(201,160,82,0.3);
+      border-radius: 2px;
+      color: #C9A052;
+      text-transform: uppercase;
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Hero image placeholder — elegant geometric */
+    .hero-portrait {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-portrait::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,160,82,0.05) 0%, transparent 60%),
+                  linear-gradient(to bottom, transparent 60%, rgba(13,11,8,0.7) 100%);
+    }
+
+    /* Grid line accent (background pattern) */
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(201,160,82,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,160,82,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Floating label for event card */
+    .event-date-strip {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: rgba(201,160,82,0.7);
+      user-select: none;
+    }
+
+    @media (max-width: 768px) {
+      .hero-h1 { font-size: 2.6rem; }
+      .deco-line::before, .deco-line::after { width: 30px; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════ -->
+<header class="nav-glass fixed top-0 left-0 right-0 z-50">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="/" class="flex flex-col leading-none select-none" aria-label="ÉLAN 聯誼首頁">
+      <span class="font-serif text-xl tracking-widest text-gold-shimmer" style="font-family:'Cinzel',serif;letter-spacing:0.18em;">ÉLAN</span>
+      <span style="font-size:9px;letter-spacing:4px;color:#B0A48A;font-weight:300;margin-top:1px;">聯誼 · TAIPEI</span>
+    </a>
+
+    <!-- Desktop Links -->
+    <ul class="hidden md:flex items-center gap-8 list-none m-0 p-0">
+      <li><a href="#features" class="footer-link text-sm tracking-widest">核心優勢</a></li>
+      <li><a href="#events"   class="footer-link text-sm tracking-widest">聯誼活動</a></li>
+      <li><a href="#about"    class="footer-link text-sm tracking-widest">關於我們</a></li>
+      <li><a href="#contact"  class="footer-link text-sm tracking-widest">聯絡我們</a></li>
+    </ul>
+
+    <!-- CTA -->
+    <a href="#booking" class="btn-gold hidden md:inline-flex items-center gap-2 px-6 py-2.5 text-xs font-sans tracking-widest rounded-sm">
+      立即預約諮詢
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <!-- Mobile hamburger -->
+    <button id="menu-toggle" class="md:hidden p-2 text-cream-muted focus:outline-none" aria-label="開啟選單">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A052" stroke-width="1.5">
+        <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden px-6 pb-5 flex flex-col gap-4" style="border-top:1px solid rgba(201,160,82,0.1);">
+    <a href="#features" class="footer-link pt-4 tracking-widest text-sm">核心優勢</a>
+    <a href="#events"   class="footer-link tracking-widest text-sm">聯誼活動</a>
+    <a href="#about"    class="footer-link tracking-widest text-sm">關於我們</a>
+    <a href="#contact"  class="footer-link tracking-widest text-sm">聯絡我們</a>
+    <a href="#booking"  class="btn-gold inline-flex items-center justify-center gap-2 px-6 py-3 text-xs tracking-widest rounded-sm mt-2">
+      立即預約諮詢
+    </a>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO SECTION
+═══════════════════════════════════════════ -->
+<section class="hero-glow bg-grid min-h-screen flex items-center pt-24 pb-16 overflow-hidden" aria-labelledby="hero-heading">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+      <!-- Hero Copy -->
+      <div class="space-y-8">
+        <!-- Eyebrow -->
+        <div class="deco-line" style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:5px;color:#C9A052;display:inline-block;">
+          TAIPEI EXCLUSIVE MATCHMAKING
+        </div>
+
+        <!-- H1 -->
+        <h1 id="hero-heading" class="hero-h1 text-5xl lg:text-6xl xl:text-7xl animate-fade-up" style="animation-delay:0.1s;">
+          遇見<span class="text-gold-shimmer">真正值得</span><br>
+          的那個人
+        </h1>
+
+        <!-- SEO Keywords Paragraph -->
+        <p class="text-cream-DEFAULT opacity-75 leading-loose font-light text-base lg:text-lg animate-fade-up" style="animation-delay:0.25s;color:#D4C8A8;">
+          ÉLAN 聯誼，<strong class="font-normal" style="color:#C9A052;">台北單身聯誼</strong>的首選平台。
+          我們專為<strong class="font-normal" style="color:#C9A052;">都會男女交友</strong>設計，
+          以實名制審核、AI 精準配對，及高質感實體活動，
+          幫助台北都會菁英找到真摯的伴侶關係。
+        </p>
+
+        <!-- Stats Row -->
+        <div class="flex gap-8 animate-fade-up" style="animation-delay:0.35s;">
+          <div>
+            <div class="text-gold-shimmer font-serif text-3xl" style="font-family:'Cormorant Garamond',serif;font-weight:300;">4,200<span style="font-size:1.2rem;">+</span></div>
+            <div style="font-size:11px;letter-spacing:3px;color:#B0A48A;margin-top:2px;">成功配對</div>
+          </div>
+          <div style="width:1px;background:rgba(201,160,82,0.2);"></div>
+          <div>
+            <div class="text-gold-shimmer font-serif text-3xl" style="font-family:'Cormorant Garamond',serif;font-weight:300;">98<span style="font-size:1.2rem;">%</span></div>
+            <div style="font-size:11px;letter-spacing:3px;color:#B0A48A;margin-top:2px;">實名認證</div>
+          </div>
+          <div style="width:1px;background:rgba(201,160,82,0.2);"></div>
+          <div>
+            <div class="text-gold-shimmer font-serif text-3xl" style="font-family:'Cormorant Garamond',serif;font-weight:300;">6<span style="font-size:1.2rem;">年</span></div>
+            <div style="font-size:11px;letter-spacing:3px;color:#B0A48A;margin-top:2px;">深耕台北</div>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 animate-fade-up" style="animation-delay:0.45s;">
+          <a href="#booking" class="btn-gold px-8 py-3.5 text-xs tracking-widest rounded-sm text-center font-sans inline-flex items-center justify-center gap-2">
+            免費預約諮詢
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#events" class="btn-outline-gold px-8 py-3.5 text-xs tracking-widest rounded-sm text-center font-sans inline-flex items-center justify-center gap-2">
+            探索近期活動
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual — Elegant geometric portrait frame -->
+      <div class="relative hidden lg:block animate-fade-in" style="animation-delay:0.3s;">
+        <!-- Decorative outer frame lines -->
+        <div class="absolute" style="top:-20px;right:-20px;width:200px;height:200px;border-top:1px solid rgba(201,160,82,0.25);border-right:1px solid rgba(201,160,82,0.25);"></div>
+        <div class="absolute" style="bottom:-20px;left:-20px;width:200px;height:200px;border-bottom:1px solid rgba(201,160,82,0.25);border-left:1px solid rgba(201,160,82,0.25);"></div>
+
+        <!-- Main image area -->
+        <div class="hero-portrait rounded-sm overflow-hidden" style="aspect-ratio:3/4;background:linear-gradient(145deg,#1A1714,#0D0B08);border:1px solid rgba(201,160,82,0.18);position:relative;">
+          <!-- Decorative SVG illustration inside frame -->
+          <svg viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-hidden="true">
+            <!-- Background gradient -->
+            <defs>
+              <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#1A1714"/>
+                <stop offset="100%" style="stop-color:#0D0B08"/>
+              </linearGradient>
+              <radialGradient id="glowGrad" cx="50%" cy="40%" r="50%">
+                <stop offset="0%" style="stop-color:rgba(201,160,82,0.08)"/>
+                <stop offset="100%" style="stop-color:transparent"/>
+              </radialGradient>
+              <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:transparent"/>
+                <stop offset="50%" style="stop-color:#C9A052"/>
+                <stop offset="100%" style="stop-color:transparent"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="360" height="480" fill="url(#frameGrad)"/>
+            <rect width="360" height="480" fill="url(#glowGrad)"/>
+
+            <!-- Art Deco geometric shapes -->
+            <!-- Concentric rings center -->
+            <circle cx="180" cy="190" r="120" fill="none" stroke="#C9A052" stroke-width="0.5" opacity="0.2"/>
+            <circle cx="180" cy="190" r="95" fill="none" stroke="#C9A052" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="180" cy="190" r="70" fill="none" stroke="#C9A052" stroke-width="0.8" opacity="0.4"/>
+            <circle cx="180" cy="190" r="46" fill="none" stroke="#C9A052" stroke-width="1" opacity="0.5"/>
+
+            <!-- Inner circle fill -->
+            <circle cx="180" cy="190" r="44" fill="rgba(201,160,82,0.06)"/>
+
+            <!-- Silhouette — abstract couple (two overlapping circles/ellipses) -->
+            <ellipse cx="163" cy="185" rx="22" ry="28" fill="rgba(201,160,82,0.15)" stroke="#C9A052" stroke-width="0.8" opacity="0.7"/>
+            <ellipse cx="197" cy="188" rx="20" ry="26" fill="rgba(196,130,138,0.12)" stroke="#C4828A" stroke-width="0.8" opacity="0.7"/>
+
+            <!-- Art Deco diagonal stripes (top-right) -->
+            <line x1="260" y1="0" x2="360" y2="100" stroke="#C9A052" stroke-width="0.4" opacity="0.2"/>
+            <line x1="280" y1="0" x2="360" y2="80" stroke="#C9A052" stroke-width="0.4" opacity="0.2"/>
+            <line x1="300" y1="0" x2="360" y2="60" stroke="#C9A052" stroke-width="0.4" opacity="0.2"/>
+            <line x1="320" y1="0" x2="360" y2="40" stroke="#C9A052" stroke-width="0.4" opacity="0.15"/>
+
+            <!-- Art Deco diagonal stripes (bottom-left) -->
+            <line x1="0" y1="380" x2="100" y2="480" stroke="#C4828A" stroke-width="0.4" opacity="0.15"/>
+            <line x1="0" y1="400" x2="80" y2="480" stroke="#C4828A" stroke-width="0.4" opacity="0.15"/>
+            <line x1="0" y1="420" x2="60" y2="480" stroke="#C4828A" stroke-width="0.4" opacity="0.12"/>
+
+            <!-- Horizontal gold lines -->
+            <line x1="60" y1="330" x2="300" y2="330" stroke="url(#goldLine)" stroke-width="0.8" opacity="0.5"/>
+            <line x1="80" y1="336" x2="280" y2="336" stroke="url(#goldLine)" stroke-width="0.4" opacity="0.3"/>
+
+            <!-- Text label -->
+            <text x="180" y="364" text-anchor="middle" font-family="'Cinzel',serif" font-size="9" letter-spacing="5" fill="#C9A052" opacity="0.7">ÉLAN · TAIPEI</text>
+            <text x="180" y="382" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-size="11" font-weight="300" letter-spacing="4" fill="#F5EED8" opacity="0.5">都會菁英聯誼</text>
+
+            <!-- Diamond ornament -->
+            <polygon points="180,408 187,415 180,422 173,415" fill="none" stroke="#C9A052" stroke-width="0.8" opacity="0.5"/>
+
+            <!-- Corner bracket ornaments -->
+            <path d="M30,30 L30,50 M30,30 L50,30" stroke="#C9A052" stroke-width="1" fill="none" opacity="0.4"/>
+            <path d="M330,30 L310,30 M330,30 L330,50" stroke="#C9A052" stroke-width="1" fill="none" opacity="0.4"/>
+            <path d="M30,450 L30,430 M30,450 L50,450" stroke="#C9A052" stroke-width="1" fill="none" opacity="0.4"/>
+            <path d="M330,450 L310,450 M330,450 L330,430" stroke="#C9A052" stroke-width="1" fill="none" opacity="0.4"/>
+          </svg>
+        </div>
+
+        <!-- Floating tag -->
+        <div class="absolute -bottom-5 -left-8 corner-accent bg-dark-card border border-dark-border px-5 py-3" style="border:1px solid rgba(201,160,82,0.25);">
+          <div style="font-size:10px;letter-spacing:3px;color:#C9A052;font-family:'Cinzel',serif;">SUCCESS STORY</div>
+          <div style="font-size:12px;color:#F5EED8;margin-top:3px;font-weight:300;letter-spacing:1px;">94% 成員於 3 個月內配對</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 animate-bounce" style="animation-duration:2s;">
+    <span style="font-size:9px;letter-spacing:4px;color:#C9A052;font-family:'Cinzel',serif;">SCROLL</span>
+    <svg width="12" height="20" viewBox="0 0 12 20" fill="none"><rect x="4.5" y="1" width="3" height="6" rx="1.5" fill="#C9A052"/><rect x="0.5" y="0.5" width="11" height="19" rx="5.5" stroke="#C9A052" stroke-width="0.8"/></svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     THREE CORE ADVANTAGES
+═══════════════════════════════════════════ -->
+<section id="features" class="py-24 lg:py-32 bg-dark-surface" aria-labelledby="features-heading">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <!-- Section Header -->
+    <div class="text-center mb-16 reveal">
+      <div class="ornament-divider mb-6"><span>CORE VALUES</span></div>
+      <h2 id="features-heading" class="section-heading text-4xl lg:text-5xl mb-5" style="color:#F5EED8;">
+        為何選擇 <span class="text-gold-shimmer">ÉLAN</span>
+      </h2>
+      <p style="color:#B0A48A;font-size:15px;letter-spacing:1px;max-width:480px;margin:0 auto;line-height:1.9;">
+        我們相信，真正的緣分建立在<br>真實、精準與用心之上。
+      </p>
+    </div>
+
+    <!-- Three Feature Cards -->
+    <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+
+      <!-- Feature 1: 實名制 -->
+      <article class="card-lift corner-accent group reveal reveal-delay-1 p-8 rounded-sm"
+               style="background:#1A1714;border:1px solid rgba(201,160,82,0.18);">
+        <div class="icon-ring mb-7" style="margin-bottom:1.75rem;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A052" stroke-width="1.2" stroke-linecap="round">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+        </div>
+        <div class="tag mb-5">VERIFIED IDENTITY</div>
+        <h3 class="section-heading text-2xl mb-4" style="color:#F5EED8;font-size:1.5rem;">實名制審核</h3>
+        <p style="color:#B0A48A;line-height:1.9;font-size:14px;">
+          每位成員均須通過真實身份核實與背景審查。
+          我們堅持 100% 實名登記，確保您在安全、
+          可信任的環境中遇見真實的人。
+        </p>
+        <div class="mt-7 pt-6" style="border-top:1px solid rgba(201,160,82,0.1);">
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2 text-xs" style="color:#B0A48A;letter-spacing:1px;">
+              <span style="color:#C9A052;">✦</span> 雙重身份驗證
+            </li>
+            <li class="flex items-center gap-2 text-xs" style="color:#B0A48A;letter-spacing:1px;">
+              <span style="color:#C9A052;">✦</span> 人工審核把關
+            </li>
+            <li class="flex items-center gap-2 text-xs" style="color:#B0A48A;letter-spacing:1px;">
+              <span style="color:#C9A052;">✦</span> 資料加密保護
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Feature 2: 精準配對 -->
+      <article class="card-lift corner-accent group reveal reveal-delay-2 p-8 rounded-sm"
+               style="background:#1A1714;border:1px solid rgba(201,160,82,0.18);">
+        <div class="icon-ring mb-7" style="margin-bottom:1.75rem;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A052" stroke-width="1.2" stroke-linecap="round">
+            <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+          </svg>
+        </div>
+        <div class="tag mb-5">SMART MATCHING</div>
+        <h3 class="section-heading text-2xl mb-4" style="color:#F5EED8;font-size:1.5rem;">精準配對系統</h3>
+        <p style="color:#B0A48A;line-height:1.9;font-size:14px;">
+          結合個性心理測驗、生活型態分析與顧問訪談，
+          為您量身篩選最具緣分潛力的對象，
+          不讓您浪費時間在無緣的相遇上。
+        </p>
+        <div class="mt-7 pt-6" style="border-top:1px solid rgba(201,160,82,0.1);">
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2 text-xs" style="color:#B0A48A;letter-spacing:1px;">
+              <span style="color:#C9A052;">✦</span> 多維度相容分析
+            </li>
+            <li class="flex items-center gap-2 text-xs" style="color:#B0A48A;letter-spacing:1px;">
+              <span style="color:#C9A052;">✦</span> 真人婚配顧問諮詢
+            </li>
+            <li class="flex items-center gap-2 text-xs" style="color:#B0A48A;letter-spacing:1px;">
+              <span style="color:#C9A052;">✦</span> 持續優化演算法
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Feature 3: 質感實體活動 -->
+      <article class="card-lift corner-accent group reveal reveal-delay-3 p-8 rounded-sm"
+               style="background:#1A1714;border:1px solid rgba(201,160,82,0.18);">
+        <div class="icon-ring mb-7" style="margin-bottom:1.75rem;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A052" stroke-width="1.2" stroke-linecap="round">
+            <path d="M4 6h16M4 10h16M4 14h10M4 18h6"/>
+            <circle cx="17" cy="17" r="3"/>
+            <path d="M21 21l-1.5-1.5"/>
+          </svg>
+        </div>
+        <div class="tag mb-5">QUALITY EVENTS</div>
+        <h3 class="section-heading text-2xl mb-4" style="color:#F5EED8;font-size:1.5rem;">質感實體活動</h3>
+        <p style="color:#B0A48A;line-height:1.9;font-size:14px;">
+          精心策劃的台北都會實體聯誼，從私廚晚宴、
+          藝廊探索到品酒之夜，在恰到好處的情境中，
+          讓相遇自然而然地發生。
+        </p>
+        <div class="mt-7 pt-6" style="border-top:1px solid rgba(201,160,82,0.1);">
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2 text-xs" style="color:#B0A48A;letter-spacing:1px;">
+              <span style="color:#C9A052;">✦</span> 每月 8 場以上活動
+            </li>
+            <li class="flex items-center gap-2 text-xs" style="color:#B0A48A;letter-spacing:1px;">
+              <span style="color:#C9A052;">✦</span> 嚴選台北精緻場所
+            </li>
+            <li class="flex items-center gap-2 text-xs" style="color:#B0A48A;letter-spacing:1px;">
+              <span style="color:#C9A052;">✦</span> 小班制深度互動
+            </li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     LATEST EVENTS
+═══════════════════════════════════════════ -->
+<section id="events" class="py-24 lg:py-32 bg-grid" style="background-color:#0D0B08;" aria-labelledby="events-heading">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <!-- Section Header -->
+    <div class="flex items-end justify-between mb-14 reveal">
+      <div>
+        <div class="ornament-divider justify-start mb-5" style="justify-content:flex-start;">
+          <span style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:5px;color:#C9A052;">UPCOMING EVENTS</span>
+          <div style="flex:0;width:60px;height:1px;background:linear-gradient(to right,rgba(201,160,82,0.5),transparent);"></div>
+        </div>
+        <h2 id="events-heading" class="section-heading text-4xl lg:text-5xl" style="color:#F5EED8;">
+          近期聯誼活動
+        </h2>
+      </div>
+      <a href="#all-events" class="btn-outline-gold hidden md:inline-flex items-center gap-2 px-6 py-2.5 text-xs tracking-widest rounded-sm font-sans">
+        查看全部
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Event Cards -->
+    <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+
+      <!-- Event Card 1 -->
+      <article class="card-lift reveal reveal-delay-1 rounded-sm overflow-hidden flex flex-col"
+               style="background:#141210;border:1px solid rgba(201,160,82,0.18);">
+        <!-- Visual Banner -->
+        <div class="relative overflow-hidden" style="height:180px;background:linear-gradient(135deg,#1C1409,#251A0A);">
+          <svg viewBox="0 0 400 180" class="absolute inset-0 w-full h-full" aria-hidden="true">
+            <defs>
+              <radialGradient id="ev1" cx="30%" cy="50%" r="60%">
+                <stop offset="0%" style="stop-color:rgba(201,160,82,0.15)"/>
+                <stop offset="100%" style="stop-color:transparent"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="180" fill="url(#ev1)"/>
+            <!-- Candlelight motif -->
+            <ellipse cx="200" cy="100" rx="80" ry="60" fill="none" stroke="#C9A052" stroke-width="0.6" opacity="0.2"/>
+            <ellipse cx="200" cy="100" rx="55" ry="42" fill="none" stroke="#C9A052" stroke-width="0.6" opacity="0.3"/>
+            <ellipse cx="200" cy="100" rx="30" ry="24" fill="rgba(201,160,82,0.08)" stroke="#C9A052" stroke-width="1" opacity="0.5"/>
+            <!-- Candle flame -->
+            <ellipse cx="200" cy="78" rx="6" ry="10" fill="rgba(255,200,80,0.3)"/>
+            <path d="M197,85 Q200,65 203,85" fill="rgba(255,180,60,0.5)"/>
+            <line x1="200" y1="85" x2="200" y2="110" stroke="#C9A052" stroke-width="1" opacity="0.4"/>
+            <!-- Plate -->
+            <ellipse cx="200" cy="112" rx="20" ry="4" fill="rgba(201,160,82,0.2)" stroke="#C9A052" stroke-width="0.5" opacity="0.5"/>
+            <!-- Table lines -->
+            <line x1="100" y1="130" x2="300" y2="130" stroke="rgba(201,160,82,0.15)" stroke-width="0.5"/>
+            <!-- Stars -->
+            <text x="90" y="60" fill="#C9A052" opacity="0.3" font-size="8">✦</text>
+            <text x="295" y="45" fill="#C9A052" opacity="0.25" font-size="10">✦</text>
+            <text x="320" y="90" fill="#C9A052" opacity="0.2" font-size="6">✦</text>
+            <text x="60" y="110" fill="#C9A052" opacity="0.2" font-size="7">✦</text>
+          </svg>
+          <!-- Date badge -->
+          <div class="absolute top-4 left-4 flex flex-col items-center px-3 py-2 rounded-sm"
+               style="background:rgba(13,11,8,0.85);border:1px solid rgba(201,160,82,0.35);">
+            <span style="font-family:'Cinzel',serif;font-size:18px;color:#C9A052;line-height:1;">08</span>
+            <span style="font-size:9px;letter-spacing:3px;color:#B0A48A;font-family:'Cinzel',serif;">JUN</span>
+          </div>
+          <!-- Category tag -->
+          <div class="absolute top-4 right-4 event-badge px-3 py-1 rounded-sm"
+               style="background:rgba(201,160,82,0.15);border:1px solid rgba(201,160,82,0.3);color:#C9A052;">
+            私廚晚宴
+          </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="section-heading text-lg mb-2" style="color:#F5EED8;font-size:1.1rem;font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:0.05em;">
+            《秘密花園》私廚燭光聯誼晚宴
+          </h3>
+          <p style="color:#B0A48A;font-size:13px;line-height:1.8;margin-bottom:1rem;">
+            於信義區米其林星廚私廚空間，男女各 8 位，
+            以美食為媒，在輕鬆的氛圍中展開真實對話。
+          </p>
+          <div class="mt-auto pt-4 flex items-center justify-between" style="border-top:1px solid rgba(201,160,82,0.1);">
+            <div>
+              <div style="font-size:11px;color:#B0A48A;letter-spacing:2px;margin-bottom:2px;">地點</div>
+              <div style="font-size:13px;color:#F5EED8;">信義區 · 私廚</div>
+            </div>
+            <div class="text-right">
+              <div style="font-size:11px;color:#B0A48A;letter-spacing:2px;margin-bottom:2px;">名額</div>
+              <div style="font-size:13px;color:#C9A052;">剩 4 位</div>
+            </div>
+          </div>
+          <a href="#booking" class="btn-gold mt-4 w-full py-3 text-xs tracking-widest rounded-sm text-center font-sans inline-block">
+            立即報名
+          </a>
+        </div>
+      </article>
+
+      <!-- Event Card 2 -->
+      <article class="card-lift reveal reveal-delay-2 rounded-sm overflow-hidden flex flex-col"
+               style="background:#141210;border:1px solid rgba(201,160,82,0.18);">
+        <div class="relative overflow-hidden" style="height:180px;background:linear-gradient(135deg,#14100A,#1E1018);">
+          <svg viewBox="0 0 400 180" class="absolute inset-0 w-full h-full" aria-hidden="true">
+            <defs>
+              <radialGradient id="ev2" cx="70%" cy="40%" r="60%">
+                <stop offset="0%" style="stop-color:rgba(196,130,138,0.15)"/>
+                <stop offset="100%" style="stop-color:transparent"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="180" fill="url(#ev2)"/>
+            <!-- Wine glass motif -->
+            <path d="M185,130 L215,130 L210,90 Q200,60 200,50 Q200,60 190,90 Z" fill="rgba(196,130,138,0.15)" stroke="#C4828A" stroke-width="0.8" opacity="0.6"/>
+            <ellipse cx="200" cy="50" rx="18" ry="12" fill="rgba(196,130,138,0.2)" stroke="#C4828A" stroke-width="0.8" opacity="0.6"/>
+            <line x1="200" y1="130" x2="200" y2="150" stroke="#C4828A" stroke-width="1" opacity="0.4"/>
+            <line x1="185" y1="150" x2="215" y2="150" stroke="#C4828A" stroke-width="0.8" opacity="0.4"/>
+            <!-- Bubbles -->
+            <circle cx="196" cy="80" r="2" fill="rgba(196,130,138,0.3)"/>
+            <circle cx="202" cy="65" r="1.5" fill="rgba(196,130,138,0.25)"/>
+            <circle cx="198" cy="55" r="1" fill="rgba(196,130,138,0.3)"/>
+            <!-- Deco lines -->
+            <line x1="60" y1="90" x2="160" y2="90" stroke="rgba(196,130,138,0.15)" stroke-width="0.5"/>
+            <line x1="240" y1="90" x2="340" y2="90" stroke="rgba(196,130,138,0.15)" stroke-width="0.5"/>
+            <text x="80" y="50" fill="#C4828A" opacity="0.25" font-size="9">✦</text>
+            <text x="300" y="130" fill="#C4828A" opacity="0.2" font-size="7">✦</text>
+          </svg>
+          <div class="absolute top-4 left-4 flex flex-col items-center px-3 py-2 rounded-sm"
+               style="background:rgba(13,11,8,0.85);border:1px solid rgba(201,160,82,0.35);">
+            <span style="font-family:'Cinzel',serif;font-size:18px;color:#C9A052;line-height:1;">15</span>
+            <span style="font-size:9px;letter-spacing:3px;color:#B0A48A;font-family:'Cinzel',serif;">JUN</span>
+          </div>
+          <div class="absolute top-4 right-4 event-badge px-3 py-1 rounded-sm"
+               style="background:rgba(196,130,138,0.12);border:1px solid rgba(196,130,138,0.3);color:#C4828A;">
+            品酒品味
+          </div>
+        </div>
+
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="section-heading text-lg mb-2" style="color:#F5EED8;font-size:1.1rem;font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:0.05em;">
+            《月下酒語》自然酒品鑑交流之夜
+          </h3>
+          <p style="color:#B0A48A;font-size:13px;line-height:1.8;margin-bottom:1rem;">
+            中山區精選選酒師帶領，男女各 10 位，
+            邊品嚐自然葡萄酒邊展開有深度的都會對話。
+          </p>
+          <div class="mt-auto pt-4 flex items-center justify-between" style="border-top:1px solid rgba(201,160,82,0.1);">
+            <div>
+              <div style="font-size:11px;color:#B0A48A;letter-spacing:2px;margin-bottom:2px;">地點</div>
+              <div style="font-size:13px;color:#F5EED8;">中山區 · 自然酒吧</div>
+            </div>
+            <div class="text-right">
+              <div style="font-size:11px;color:#B0A48A;letter-spacing:2px;margin-bottom:2px;">名額</div>
+              <div style="font-size:13px;color:#C9A052;">剩 6 位</div>
+            </div>
+          </div>
+          <a href="#booking" class="btn-gold mt-4 w-full py-3 text-xs tracking-widest rounded-sm text-center font-sans inline-block">
+            立即報名
+          </a>
+        </div>
+      </article>
+
+      <!-- Event Card 3 -->
+      <article class="card-lift reveal reveal-delay-3 rounded-sm overflow-hidden flex flex-col"
+               style="background:#141210;border:1px solid rgba(201,160,82,0.18);">
+        <div class="relative overflow-hidden" style="height:180px;background:linear-gradient(135deg,#0E1210,#121A14);">
+          <svg viewBox="0 0 400 180" class="absolute inset-0 w-full h-full" aria-hidden="true">
+            <defs>
+              <radialGradient id="ev3" cx="40%" cy="60%" r="60%">
+                <stop offset="0%" style="stop-color:rgba(80,140,100,0.1)"/>
+                <stop offset="100%" style="stop-color:transparent"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="180" fill="url(#ev3)"/>
+            <!-- Art frame motif -->
+            <rect x="140" y="30" width="120" height="90" fill="none" stroke="#C9A052" stroke-width="0.8" opacity="0.35"/>
+            <rect x="148" y="38" width="104" height="74" fill="rgba(201,160,82,0.04)" stroke="#C9A052" stroke-width="0.4" opacity="0.25"/>
+            <!-- Abstract art inside frame -->
+            <circle cx="200" cy="75" r="20" fill="rgba(201,160,82,0.08)" stroke="#C9A052" stroke-width="0.5" opacity="0.4"/>
+            <line x1="160" y1="75" x2="240" y2="75" stroke="#C9A052" stroke-width="0.4" opacity="0.3"/>
+            <line x1="200" y1="45" x2="200" y2="105" stroke="#C9A052" stroke-width="0.4" opacity="0.3"/>
+            <!-- Frame stand -->
+            <line x1="185" y1="120" x2="175" y2="145" stroke="#C9A052" stroke-width="0.8" opacity="0.35"/>
+            <line x1="215" y1="120" x2="225" y2="145" stroke="#C9A052" stroke-width="0.8" opacity="0.35"/>
+            <line x1="168" y1="145" x2="232" y2="145" stroke="#C9A052" stroke-width="0.6" opacity="0.3"/>
+            <!-- Deco -->
+            <text x="70" y="70" fill="#C9A052" opacity="0.2" font-size="8">✦</text>
+            <text x="310" y="55" fill="#C9A052" opacity="0.25" font-size="10">✦</text>
+            <text x="55" y="130" fill="#C9A052" opacity="0.15" font-size="7">✦</text>
+          </svg>
+          <div class="absolute top-4 left-4 flex flex-col items-center px-3 py-2 rounded-sm"
+               style="background:rgba(13,11,8,0.85);border:1px solid rgba(201,160,82,0.35);">
+            <span style="font-family:'Cinzel',serif;font-size:18px;color:#C9A052;line-height:1;">22</span>
+            <span style="font-size:9px;letter-spacing:3px;color:#B0A48A;font-family:'Cinzel',serif;">JUN</span>
+          </div>
+          <div class="absolute top-4 right-4 event-badge px-3 py-1 rounded-sm"
+               style="background:rgba(201,160,82,0.1);border:1px solid rgba(201,160,82,0.3);color:#C9A052;">
+            藝文探索
+          </div>
+        </div>
+
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="section-heading text-lg mb-2" style="color:#F5EED8;font-size:1.1rem;font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:0.05em;">
+            《光影之間》藝廊深夜私探聯誼
+          </h3>
+          <p style="color:#B0A48A;font-size:13px;line-height:1.8;margin-bottom:1rem;">
+            大安區當代藝廊閉館後的專屬時光，男女各 6 位，
+            在藝術靜謐氛圍中以靈魂相遇。
+          </p>
+          <div class="mt-auto pt-4 flex items-center justify-between" style="border-top:1px solid rgba(201,160,82,0.1);">
+            <div>
+              <div style="font-size:11px;color:#B0A48A;letter-spacing:2px;margin-bottom:2px;">地點</div>
+              <div style="font-size:13px;color:#F5EED8;">大安區 · 當代藝廊</div>
+            </div>
+            <div class="text-right">
+              <div style="font-size:11px;color:#B0A48A;letter-spacing:2px;margin-bottom:2px;">名額</div>
+              <div style="font-size:13px;color:#C4828A;">僅剩 2 位</div>
+            </div>
+          </div>
+          <a href="#booking" class="btn-gold mt-4 w-full py-3 text-xs tracking-widest rounded-sm text-center font-sans inline-block">
+            立即報名
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     BOOKING CTA BAND
+═══════════════════════════════════════════ -->
+<section id="booking" class="py-20 relative overflow-hidden" aria-labelledby="booking-heading"
+         style="background:linear-gradient(135deg,#1A1408 0%,#0D0B08 50%,#160E12 100%);">
+  <!-- Geometric deco -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute top-0 left-0 right-0 h-px" style="background:linear-gradient(to right,transparent,rgba(201,160,82,0.4),transparent);"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-px" style="background:linear-gradient(to right,transparent,rgba(201,160,82,0.4),transparent);"></div>
+  </div>
+
+  <div class="max-w-3xl mx-auto px-6 lg:px-10 text-center reveal">
+    <div class="ornament-divider mb-6"><span>JOIN US</span></div>
+    <h2 id="booking-heading" class="section-heading text-4xl lg:text-5xl mb-5" style="color:#F5EED8;">
+      準備好開始了嗎？
+    </h2>
+    <p style="color:#B0A48A;font-size:15px;line-height:1.9;max-width:440px;margin:0 auto 2.5rem;">
+      立即預約免費諮詢，讓我們的婚配顧問為您<br>
+      量身打造專屬的<strong class="font-normal" style="color:#C9A052;">台北單身聯誼</strong>旅程。
+    </p>
+
+    <!-- Simple booking form -->
+    <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onsubmit="return false;">
+      <input
+        type="email"
+        placeholder="輸入您的電子郵件"
+        class="flex-1 rounded-sm px-5 py-3.5 text-sm font-light tracking-wide outline-none focus:ring-1"
+        style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,160,82,0.3);color:#F5EED8;letter-spacing:0.5px;"
+        aria-label="電子郵件"
+      />
+      <button type="submit" class="btn-gold px-7 py-3.5 text-xs tracking-widest rounded-sm font-sans whitespace-nowrap">
+        免費諮詢
+      </button>
+    </form>
+    <p style="font-size:11px;color:#6B6358;margin-top:1.2rem;letter-spacing:1px;">
+      ✦ 免費諮詢 · 保密個資 · 24小時內回覆
+    </p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER — SEO RICH
+═══════════════════════════════════════════ -->
+<footer id="contact" style="background:#0A0907;border-top:1px solid rgba(201,160,82,0.12);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <!-- Footer Main -->
+    <div class="py-16 grid grid-cols-2 md:grid-cols-4 gap-10">
+
+      <!-- Brand -->
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex flex-col leading-none mb-5">
+          <span class="font-serif text-xl tracking-widest text-gold-shimmer" style="font-family:'Cinzel',serif;letter-spacing:0.18em;">ÉLAN</span>
+          <span style="font-size:9px;letter-spacing:4px;color:#B0A48A;font-weight:300;margin-top:2px;">聯誼 · TAIPEI</span>
+        </div>
+        <p style="color:#6B6358;font-size:13px;line-height:1.9;margin-bottom:1.5rem;">
+          台北最精緻的都會男女單身聯誼平台，
+          以誠信、精準與品味，陪伴您找到真摯的愛。
+        </p>
+        <!-- Social Links -->
+        <div class="flex gap-4">
+          <a href="#" class="btn-outline-gold w-8 h-8 flex items-center justify-center rounded-sm text-xs" aria-label="Instagram">IG</a>
+          <a href="#" class="btn-outline-gold w-8 h-8 flex items-center justify-center rounded-sm text-xs" aria-label="LINE">LINE</a>
+          <a href="#" class="btn-outline-gold w-8 h-8 flex items-center justify-center rounded-sm text-xs" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+
+      <!-- Site Map — 服務項目 -->
+      <nav aria-label="服務項目導覽">
+        <h3 style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;color:#C9A052;margin-bottom:1.2rem;">服務項目</h3>
+        <ul class="space-y-2.5 list-none p-0 m-0">
+          <li><a href="#" class="footer-link">台北單身聯誼</a></li>
+          <li><a href="#" class="footer-link">都會男女配對</a></li>
+          <li><a href="#" class="footer-link">私人婚配顧問</a></li>
+          <li><a href="#" class="footer-link">精緻實體活動</a></li>
+          <li><a href="#" class="footer-link">企業專案合作</a></li>
+        </ul>
+      </nav>
+
+      <!-- Site Map — 關鍵字連結 (SEO) -->
+      <nav aria-label="交友主題導覽">
+        <h3 style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;color:#C9A052;margin-bottom:1.2rem;">相關主題</h3>
+        <ul class="space-y-2.5 list-none p-0 m-0">
+          <li><a href="#" class="footer-link">台北交友平台</a></li>
+          <li><a href="#" class="footer-link">高端單身聯誼</a></li>
+          <li><a href="#" class="footer-link">實名制交友服務</a></li>
+          <li><a href="#" class="footer-link">都會相親活動</a></li>
+          <li><a href="#" class="footer-link">信義區聯誼</a></li>
+          <li><a href="#" class="footer-link">大安區交友</a></li>
+        </ul>
+      </nav>
+
+      <!-- Contact Info -->
+      <address style="font-style:normal;">
+        <h3 style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;color:#C9A052;margin-bottom:1.2rem;">聯絡資訊</h3>
+        <ul class="space-y-3 list-none p-0 m-0">
+          <li>
+            <div style="font-size:10px;letter-spacing:2px;color:#6B6358;margin-bottom:2px;">ADDRESS</div>
+            <a href="#" class="footer-link">台北市大安區敦化南路一段</a>
+          </li>
+          <li>
+            <div style="font-size:10px;letter-spacing:2px;color:#6B6358;margin-bottom:2px;">EMAIL</div>
+            <a href="mailto:hello@elan-date.tw" class="footer-link">hello@elan-date.tw</a>
+          </li>
+          <li>
+            <div style="font-size:10px;letter-spacing:2px;color:#6B6358;margin-bottom:2px;">LINE ID</div>
+            <a href="#" class="footer-link">@elan.taipei</a>
+          </li>
+          <li>
+            <div style="font-size:10px;letter-spacing:2px;color:#6B6358;margin-bottom:2px;">HOURS</div>
+            <span style="color:#B0A48A;font-size:13px;">週一至週六 10:00–19:00</span>
+          </li>
+        </ul>
+      </address>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="py-6 flex flex-col md:flex-row items-center justify-between gap-4" style="border-top:1px solid rgba(201,160,82,0.1);">
+      <p style="font-size:11px;color:#4A4540;letter-spacing:1px;">
+        © 2025 ÉLAN 聯誼 · 台北單身聯誼 · 都會男女交友平台 · All Rights Reserved.
+      </p>
+      <nav class="flex gap-5" aria-label="法律資訊">
+        <a href="#" class="footer-link" style="font-size:11px;letter-spacing:1px;">隱私權政策</a>
+        <a href="#" class="footer-link" style="font-size:11px;letter-spacing:1px;">服務條款</a>
+        <a href="#" class="footer-link" style="font-size:11px;letter-spacing:1px;">會員規範</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+  // Mobile menu toggle
+  const toggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  toggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Nav glass on scroll
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      header.style.borderBottomColor = 'rgba(201,160,82,0.25)';
+    } else {
+      header.style.borderBottomColor = 'rgba(201,160,82,0.15)';
+    }
+  }, { passive: true });
+
+  // Smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (target) {
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+<!-- JSON-LD Structured Data (SEO) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "ÉLAN 聯誼",
+  "description": "台北精緻單身聯誼平台，專為都會男女打造，提供實名制精準配對與質感實體活動。",
+  "url": "https://elan-date.tw",
+  "telephone": "+886-2-0000-0000",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "敦化南路一段",
+    "addressLocality": "大安區",
+    "addressRegion": "台北市",
+    "postalCode": "106",
+    "addressCountry": "TW"
+  },
+  "openingHours": "Mo-Sa 10:00-19:00",
+  "sameAs": [
+    "https://www.instagram.com/elan.taipei",
+    "https://www.facebook.com/elan.taipei"
+  ],
+  "keywords": "台北單身聯誼,都會男女交友,精緻聯誼,實名制配對"
+}
+</script>
+
+</body>
+</html>
